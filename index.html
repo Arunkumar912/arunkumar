@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ramurthy Nagar Electronics Store</title>
+  <style>
+    :root{
+      --bg:#f6efe6;
+      --card:#fffaf4;
+      --text:#2f241c;
+      --muted:#6f5d50;
+      --brown:#8b5e3c;
+      --brown-dark:#5d3c27;
+      --accent:#d9b58f;
+      --line:#ead9c7;
+      --shadow:0 10px 30px rgba(93,60,39,.12);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Arial,Helvetica,sans-serif;
+      background:linear-gradient(180deg,#fbf5ee 0%, #f6efe6 100%);
+      color:var(--text);
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .wrap{width:min(1160px,92vw);margin:auto}
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:30;
+      background:rgba(246,239,230,.92);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(234,217,199,.9);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:700;
+      letter-spacing:.2px;
+    }
+    .brand-badge{
+      width:42px;
+      height:42px;
+      border-radius:14px;
+      background:linear-gradient(135deg,var(--brown),var(--accent));
+      box-shadow:var(--shadow);
+    }
+    .navlinks{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+    .cta-row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:13px 18px;
+      border-radius:14px;
+      font-weight:700;
+      border:1px solid transparent;
+      transition:.2s ease;
+      box-shadow:0 8px 18px rgba(0,0,0,.06);
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{
+      background:var(--brown);
+      color:#fff;
+    }
+    .btn-ghost{
+      background:#fff;
+      border-color:var(--line);
+      color:var(--brown-dark);
+    }
+
+    .hero{padding:44px 0 24px}
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:26px;
+      align-items:center;
+    }
+    .eyebrow{
+      display:inline-block;
+      background:#efe0d1;
+      color:var(--brown-dark);
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:.9rem;
+      font-weight:700;
+      margin-bottom:16px;
+    }
+    h1{
+      font-size:clamp(2.1rem,5vw,4.8rem);
+      line-height:1.05;
+      margin:.2rem 0 1rem;
+      color:var(--brown-dark);
+    }
+    .lead{
+      font-size:clamp(1.02rem,2vw,1.18rem);
+      line-height:1.7;
+      color:var(--muted);
+      max-width:62ch;
+    }
+    .hero-actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:24px;
+    }
+    .smallnote{
+      margin-top:14px;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:28px;
+      box-shadow:var(--shadow);
+    }
+    .hero-card{
+      padding:22px;
+      overflow:hidden;
+      position:relative;
+    }
+    .hero-shot{
+      min-height:420px;
+      background:linear-gradient(180deg,rgba(139,94,60,.12),rgba(255,255,255,.7)),
+        url('https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=1200&q=80') center/cover;
+      border-radius:22px;
+    }
+    .floating{
+      position:absolute;
+      bottom:22px;
+      left:22px;
+      right:22px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:10px;
+    }
+    .mini{
+      background:rgba(255,250,244,.92);
+      backdrop-filter:blur(8px);
+      padding:12px;
+      border-radius:16px;
+      border:1px solid rgba(234,217,199,.9);
+    }
+    .mini b{display:block;font-size:1.02rem}
+    .mini span{color:var(--muted);font-size:.88rem}
+
+    section{padding:22px 0}
+    .section-head{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:16px;
+    }
+    .section-head h2{
+      margin:0;
+      font-size:clamp(1.5rem,3vw,2.3rem);
+      color:var(--brown-dark);
+    }
+    .section-head p{
+      margin:0;
+      color:var(--muted);
+      max-width:58ch;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+    .grid-2{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:18px;
+    }
+    .feature{padding:22px}
+    .feature h3,.offer h3,.review h3{margin:10px 0 8px}
+    .icon{
+      width:48px;
+      height:48px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      background:#f1e0d0;
+      color:var(--brown-dark);
+      font-size:1.4rem;
+    }
+    .offer{
+      padding:20px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .price{
+      font-size:1.5rem;
+      font-weight:800;
+      color:var(--brown);
+    }
+    .tag{
+      display:inline-flex;
+      align-self:flex-start;
+      background:#efe0d1;
+      color:var(--brown-dark);
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:.85rem;
+      font-weight:700;
+    }
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(12,1fr);
+      gap:14px;
+    }
+    .g1{grid-column:span 5}
+    .g2{grid-column:span 4}
+    .g3{grid-column:span 3}
+    .g4{grid-column:span 7}
+    .g5{grid-column:span 5}
+    .shot{
+      min-height:220px;
+      border-radius:22px;
+      overflow:hidden;
+      position:relative;
+      background-size:cover;
+      background-position:center;
+    }
+    .shot::after{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.35));
+    }
+    .shot span{
+      position:absolute;
+      left:16px;
+      bottom:14px;
+      color:#fff;
+      font-weight:700;
+      z-index:1;
+    }
+    .review{padding:20px}
+    .stars{
+      color:#c48a3a;
+      letter-spacing:2px;
+    }
+    .quote{
+      color:var(--muted);
+      line-height:1.75;
+    }
+    .map-wrap{
+      overflow:hidden;
+      border-radius:24px;
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+    }
+    iframe{
+      width:100%;
+      height:380px;
+      border:0;
+      display:block;
+    }
+    .contact-grid{
+      display:grid;
+      grid-template-columns:.9fr 1.1fr;
+      gap:18px;
+    }
+    .contact-box{padding:22px}
+    .contact-list{
+      display:grid;
+      gap:10px;
+      margin-top:14px;
+      color:var(--muted);
+    }
+    .contact-list b{color:var(--text)}
+    form{
+      display:grid;
+      gap:12px;
+    }
+    input,textarea{
+      width:100%;
+      padding:14px 15px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:#fffdf9;
+      font:inherit;
+      color:var(--text);
+    }
+    textarea{
+      min-height:130px;
+      resize:vertical;
+    }
+    .submit{cursor:pointer}
+    footer{
+      padding:26px 0 34px;
+      color:var(--muted);
+      text-align:center;
+    }
+    .wa-float{
+      position:fixed;
+      right:16px;
+      bottom:16px;
+      z-index:50;
+      background:#25d366;
+      color:#fff;
+      padding:14px 18px;
+      border-radius:999px;
+      font-weight:800;
+      box-shadow:0 12px 26px rgba(37,211,102,.32);
+    }
+    .phone-pill{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:11px 14px;
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:999px;
+      font-weight:700;
+      color:var(--brown-dark);
+    }
+
+    @media (max-width: 920px){
+      .hero-grid,.grid-3,.grid-2,.contact-grid{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr 1fr}
+      .g1,.g2,.g3,.g4,.g5{grid-column:auto}
+      .nav{flex-wrap:wrap}
+      .navlinks{display:none}
+      .hero-shot{min-height:340px}
+    }
+    @media (max-width: 640px){
+      .wrap{width:min(94vw,1160px)}
+      .floating{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr}
+      .section-head{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+      .btn,.phone-pill{width:100%}
+      .cta-row,.hero-actions{width:100%}
+      .wa-float{
+        left:16px;
+        right:16px;
+        text-align:center;
+      }
+      .hero{padding-top:28px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="brand-badge"></div>
+        <div>Ramurthy Nagar Electronics</div>
+      </div>
+      <div class="navlinks">
+        <a href="#highlights">Highlights</a>
+        <a href="#offers">Daily Offers</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#location">Location</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="cta-row">
+        <a class="phone-pill" href="tel:+919876543210">📞 +91 98765 43210</a>
+        <a class="btn btn-primary" href="https://wa.me/919876543210?text=Hi%2C%20I%20want%20to%20place%20an%20order%20from%20Ramurthy%20Nagar%20Electronics." target="_blank" rel="noreferrer">Order on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Family-friendly electronics store in Ramurthy Nagar, Bengaluru 560016</div>
+          <h1>Smart electronics for every home, student, and bachelor.</h1>
+          <p class="lead">
+            Discover everyday appliances, audio gear, mobile accessories, kitchen electronics,
+            and home essentials at warm prices with quick local delivery and easy pickup.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/919876543210?text=Hi%2C%20please%20share%20today%27s%20best%20offers." target="_blank" rel="noreferrer">WhatsApp Order</a>
+            <a class="btn btn-ghost" href="tel:+919876543210">Call Now</a>
+          </div>
+          <div class="smallnote">
+            Open daily for residents, families, students, and working professionals in and around Ramurthy Nagar.
+          </div>
+        </div>
+        <div class="card hero-card">
+          <div class="hero-shot"></div>
+          <div class="floating">
+            <div class="mini"><b>Same-day pickup</b><span>Fast local service</span></div>
+            <div class="mini"><b>Daily offers</b><span>Budget-friendly deals</span></div>
+            <div class="mini"><b>Friendly support</b><span>Helpful product guidance</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="highlights" class="wrap">
+      <div class="section-head">
+        <h2>Why customers visit us</h2>
+        <p>Designed around the needs of nearby families, local residents, and bachelors looking for practical, reliable electronics.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card feature">
+          <div class="icon">🏠</div>
+          <h3>Home essentials</h3>
+          <p class="quote">Fans, lamps, kitchen gadgets, chargers, and useful appliances for everyday living.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon">🎧</div>
+          <h3>Student & bachelor picks</h3>
+          <p class="quote">Earphones, speakers, extension boards, power banks, and compact devices for small spaces.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon">⚡</div>
+          <h3>Value pricing</h3>
+          <p class="quote">Competitive deals, seasonal discounts, and practical bundles to keep purchases affordable.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="offers" class="wrap">
+      <div class="section-head">
+        <h2>Daily offers</h2>
+        <p>Rotate these offer cards on your live site or update them in the CMS whenever new stock arrives.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card offer">
+          <span class="tag">Today’s deal</span>
+          <h3>Bluetooth speaker combo</h3>
+          <div class="price">From ₹999</div>
+          <p class="quote">Great for music, parties, and everyday listening at home.</p>
+        </div>
+        <div class="card offer">
+          <span class="tag">Family favorite</span>
+          <h3>Kitchen appliance bundle</h3>
+          <div class="price">Save up to 20%</div>
+          <p class="quote">Mix-and-match home essentials for practical daily use.</p>
+        </div>
+        <div class="card offer">
+          <span class="tag">Student pick</span>
+          <h3>Accessory essentials pack</h3>
+          <div class="price">From ₹299</div>
+          <p class="quote">Chargers, cables, and small accessories for phones and laptops.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="wrap">
+      <div class="section-head">
+        <h2>Photo gallery</h2>
+        <p>A modern, friendly showroom feel with product-first visuals and a warm neighborhood vibe.</p>
+      </div>
+      <div class="gallery">
+        <div class="shot g1" style="background-image:url('https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=80')">
+          <span>Top-selling laptops & gadgets</span>
+        </div>
+        <div class="shot g2" style="background-image:url('https://images.unsplash.com/photo-1555617981-dac3880eac6e?auto=format&fit=crop&w=1200&q=80')">
+          <span>Audio accessories</span>
+        </div>
+        <div class="shot g3" style="background-image:url('https://images.unsplash.com/photo-1512446816042-444d6412676e?auto=format&fit=crop&w=1200&q=80')">
+          <span>Home products</span>
+        </div>
+        <div class="shot g4" style="background-image:url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80')">
+          <span>Friendly service counter</span>
+        </div>
+        <div class="shot g5" style="background-image:url('https://images.unsplash.com/photo-1586953208448-b95a79798f07?auto=format&fit=crop&w=1200&q=80')">
+          <span>Mobile accessories wall</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="wrap">
+      <div class="section-head">
+        <h2>Customer reviews</h2>
+        <p>Show local trust and practical service to help first-time visitors feel comfortable buying from you.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card review">
+          <div class="stars">★★★★★</div>
+          <h3>Priya S.</h3>
+          <p class="quote">“Friendly staff helped us choose the right speaker and charger. Very helpful for our family needs.”</p>
+        </div>
+        <div class="card review">
+          <div class="stars">★★★★★</div>
+          <h3>Arun K.</h3>
+          <p class="quote">“Good prices and quick WhatsApp replies. Perfect for bachelor essentials and last-minute needs.”</p>
+        </div>
+        <div class="card review">
+          <div class="stars">★★★★★</div>
+          <h3>Shilpa M.</h3>
+          <p class="quote">“Clean store, modern selection, and easy pickup. We bought multiple items in one visit.”</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="location" class="wrap">
+      <div class="section-head">
+        <h2>Location map</h2>
+        <p>Drop in your exact pin code or Google Maps place link if you want the embedded map to point to the exact shop.</p>
+      </div>
+      <div class="map-wrap card">
+        <iframe
+          title="Map"
+          src="https://www.google.com/maps?q=Ramurthy%20Nagar%20Bangalore%20560016&output=embed"
+          loading="lazy">
+        </iframe>
+      </div>
+    </section>
+
+    <section id="contact" class="wrap">
+      <div class="section-head">
+        <h2>Contact form</h2>
+        <p>Let customers send product requests, bulk order questions, or delivery inquiries directly from the page.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="card contact-box">
+          <h3>Store contact</h3>
+          <div class="contact-list">
+            <div><b>Phone:</b> <a href="tel:+919876543210">+91 98765 43210</a></div>
+            <div><b>WhatsApp:</b> <a href="https://wa.me/919876543210" target="_blank" rel="noreferrer">Send a message</a></div>
+            <div><b>Area:</b> Ramurthy Nagar, Bengaluru - 560016</div>
+            <div><b>Hours:</b> Daily 10:00 AM - 9:00 PM</div>
+          </div>
+          <div class="hero-actions" style="margin-top:18px">
+            <a class="btn btn-primary" href="https://wa.me/919876543210?text=Hi%2C%20I%20want%20to%20order%20electronics%20from%20Ramurthy%20Nagar.%20Please%20assist%20me." target="_blank" rel="noreferrer">WhatsApp Order</a>
+            <a class="btn btn-ghost" href="tel:+919876543210">Call +91 98765 43210</a>
+          </div>
+        </div>
+        <div class="card contact-box">
+          <form onsubmit="event.preventDefault(); alert('Thanks! Your message is ready to be connected to your backend or form service.');">
+            <input type="text" name="name" placeholder="Your name" required />
+            <input type="tel" name="phone" placeholder="Phone number" required />
+            <input type="text" name="subject" placeholder="Product or service needed" />
+            <textarea name="message" placeholder="Tell us what you need, and we will reply with options and availability." required></textarea>
+            <button class="btn btn-primary submit" type="submit">Send enquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">© 2026 Ramurthy Nagar Electronics Store • Bengaluru 560016</footer>
+
+  <a class="wa-float"
+     href="https://wa.me/919876543210?text=Hi%2C%20I%20want%20to%20place%20an%20order."
+     target="_blank"
+     rel="noreferrer">
+     WhatsApp Order
+  </a>
+</body>
+</html>
